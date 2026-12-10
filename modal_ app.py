@@ -30,7 +30,7 @@ image = (
     # Wannan yana ba da damar mutane 100 su shiga API ɗinka a lokaci ɗaya
     allow_concurrent_inputs=100, 
     # Idan babu wanda ke amfani da shi, ya tsaya don adana kudi
-    container_idle_timeout=300, 
+    scaledown_window=300, 
     # Sa ranar da za a kashe aikin idan ya yi tsayi
     timeout=600
 )
