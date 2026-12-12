@@ -40,7 +40,7 @@ SITE_URL = os.getenv(
 ).rstrip("/")
 
 # ============ AI KEYS ============
-GROQ_KEY = os.getenv("GROQ_API_KEY", "")
+GROQ_KEY = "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"")
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 DEEPSEEK_KEY = os.getenv("DEEPSEEK_API_KEY", "")
