@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110e">
+<meta name="description" content="AFRI-CORE XT9 — African Intelligence, AI, Language Technology and Global API Infrastructure.">
+<title>AFRI-CORE XT9 | African Intelligence</title>
+<style>
+:root{--bg:#07110e;--panel:#0d1b16;--panel2:#10251c;--green:#22e6a0;--gold:#d8b56d;--text:#f1f8f4;--muted:#91a69a;--border:rgba(34,230,160,.17);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:radial-gradient(ellipse at 50% 0%,#153b2b 0%,transparent 50%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh;overflow-x:hidden;}
+a{text-decoration:none;color:inherit}
+.nav{max-width:1200px;margin:auto;padding:22px 25px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px;}
+.logo-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--green);color:var(--green);border-radius:13px;font-size:22px;box-shadow:0 0 20px #22e6a033;}
+.logo small{display:block;font-size:9px;color:var(--gold);letter-spacing:3px;margin-top:4px;}
+.status{font-size:11px;color:var(--green);border:1px solid var(--border);padding:9px 14px;border-radius:30px;}
+.status i{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;}
+.container{max-width:1150px;margin:auto;padding:65px 25px;}
+.hero{text-align:center;padding:45px 0 55px;}
+.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:4px;margin-bottom:24px;}
+h1{font-size:clamp(43px,8vw,83px);font-weight:950;letter-spacing:-4px;line-height:1.05;}
+h1 span{background:linear-gradient(90deg,#fff,#22e6a0,#d8b56d);background-clip:text;-webkit-background-clip:text;color:transparent;}
+.hero-description{max-width:650px;margin:23px auto;line-height:1.9;color:var(--muted);font-size:15px;}
+.hero-buttons{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:30px;}
+.btn{padding:14px 23px;border-radius:9px;font-weight:bold;font-size:13px;cursor:pointer;border:1px solid var(--border);transition:.25s;}
+.primary{background:var(--green);color:#06140e;}
+.secondary{background:transparent;color:var(--text);}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #22e6a022;}
+.section-title{font-size:21px;margin:35px 0 20px;}
+.section-title span{color:var(--green);}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;}
+.box{background:linear-gradient(145deg,#10251c,#0b1712);border:1px solid var(--border);padding:23px;border-radius:15px;transition:.3s;}
+.box:hover{border-color:var(--green);transform:translateY(-4px);}
+.box-icon{font-size:26px;margin-bottom:16px;}
+.box h3{font-size:15px;margin-bottom:10px;}
+.box p{color:var(--muted);font-size:12px;line-height:1.8;}
+.countries{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.country{background:var(--panel);border:1px solid var(--border);padding:25px;border-radius:15px;}
+.country h3{color:var(--gold);margin-bottom:12px;}
+.country p{font-size:13px;color:var(--muted);line-height:2;}
+.languages{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:20px;}
+.language{border:1px solid var(--border);background:var(--panel);padding:11px 16px;border-radius:30px;color:var(--green);font-size:12px;}
+.chat{margin-top:65px;background:linear-gradient(145deg,#10251c,#09140f);border:1px solid var(--green);border-radius:20px;padding:25px;box-shadow:0 0 45px #22e6a00c;}
+.chat-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+.chat-header h2{font-size:20px;}
+.chat-window{height:250px;overflow-y:auto;background:#07110e;border:1px solid var(--border);border-radius:12px;padding:15px;}
+.message{background:#10251c;border-left:3px solid var(--green);border-radius:8px;padding:13px;margin-bottom:12px;font-size:13px;line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap;}
+.user-message{border-left-color:var(--gold);}
+.chat-form{display:flex;gap:10px;margin-top:15px;}
+.chat-form input{flex:1;min-width:0;background:#07110e;border:1px solid var(--border);border-radius:9px;padding:15px;color:white;outline:none;}
+.chat-form input:focus{border-color:var(--green);}
+.chat-form button{border:0;background:var(--green);padding:0 22px;border-radius:9px;font-weight:bold;cursor:pointer;}
+.endpoints{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.endpoint{padding:15px;background:#07110e;border:1px solid var(--border);border-radius:9px;}
+.endpoint code{color:var(--green);font-size:12px;overflow-wrap:anywhere;}
+.endpoint p{color:var(--muted);font-size:11px;margin-top:8px;}
+footer{text-align:center;border-top:1px solid var(--border);padding:30px 15px;margin-top:70px;color:var(--muted);font-size:11px;line-height:2;}
+footer strong{color:var(--green)}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.countries{grid-template-columns:1fr}.container{padding:35px 16px}.hero{padding-top:30px}h1{letter-spacing:-2px}}
+@media(max-width:450px){.grid{grid-template-columns:1fr}.endpoints{grid-template-columns:1fr}.chat-form{flex-direction:column}.chat-form button{padding:14px}.status{font-size:9px}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="logo"><div class="logo-icon">A</div><div>AFRI-CORE<small>XT9 INTELLIGENCE</small></div></div>
+  <div class="status" id="systemStatus"><i></i> CHECKING SYSTEM</div>
+</nav>
+<main class="container">
+<section class="hero">
+  <div class="eyebrow">THE AFRICAN INTELLIGENCE INITIATIVE</div>
+  <h1>THE FUTURE<br><span>IS AFRICAN.</span></h1>
+  <p class="hero-description">AFRI-CORE XT9 is an African-focused intelligence infrastructure connecting Artificial Intelligence, African languages, technology and global APIs. Built to bring African innovation to the world.</p>
+  <div class="hero-buttons">
+    <a href="#ai" class="btn primary">EXPLORE AI →</a>
+    <a href="#endpoints" class="btn secondary">API DOCUMENTATION</a>
+  </div>
+</section>
+<h2 class="section-title">Our <span>Technology</span></h2>
+<section class="grid">
+  <div class="box"><div class="box-icon">🧠</div><h3>XT9 Intelligence</h3><p>AI-powered question answering and intelligent processing.</p></div>
+  <div class="box"><div class="box-icon">🌍</div><h3>African Languages</h3><p>Language technology designed around African communication.</p></div>
+  <div class="box"><div class="box-icon">⚡</div><h3>Global API</h3><p>Developer infrastructure for connecting applications and services.</p></div>
+  <div class="box"><div class="box-icon">🤖</div><h3>AI Agents</h3><p>A foundation for intelligent agent integration and automation.</p></div>
+  <div class="box"><div class="box-icon">🔐</div><h3>Security Layer</h3><p>Secure request processing and backend protection.</p></div>
+  <div class="box"><div class="box-icon">🚀</div><h3>XT9 Innovation</h3><p>Building infrastructure for the next generation of African technology.</p></div>
+</section>
+<h2 class="section-title">Built from <span>Africa</span></h2>
+<section class="countries">
+  <div class="country"><h3>🇳🇪 NIGER</h3><p>Capital: Niamey<br>Languages: Hausa, Zarma, French<br>Role: Foundation and innovation</p></div>
+  <div class="country"><h3>🇳🇬 NIGERIA</h3><p>Capital: Abuja<br>Languages: Hausa, Yoruba, Igbo, English<br>Role: African technology ecosystem</p></div>
+</section>
+<h2 class="section-title">African <span>Language Network</span></h2>
+<div class="languages">
+  <span class="language">Hausa</span><span class="language">English</span><span class="language">Français</span><span class="language">العربية</span><span class="language">Yoruba</span><span class="language">Igbo</span><span class="language">Zarma</span><span class="language">Fulfulde</span><span class="language">Pidgin</span>
+</div>
+<section class="chat" id="ai">
+  <div class="chat-header"><h2>🤖 XT9 AI ASSISTANT</h2><span class="status">INTELLIGENCE INTERFACE</span></div>
+  <div class="chat-window" id="chatWindow">
+    <div class="message"><strong>AFRI-CORE XT9</strong><br>Sannu! Barka da zuwa AFRI-CORE. Tambayeni cikin harshen da kake so.</div>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input type="text" id="question" placeholder="Ask AFRI-CORE anything..." autocomplete="off" required>
+    <button type="submit" id="sendBtn">SEND →</button>
+  </form>
+</section>
+<h2 class="section-title" id="endpoints">Developer <span>API Network</span></h2>
+<section class="endpoints">
+  <div class="endpoint"><code>GET /api/ai?q=hello</code><p>Artificial Intelligence</p></div>
+  <div class="endpoint"><code>GET /api/translate</code><p>Translation Engine</p></div>
+  <div class="endpoint"><code>GET /api/culture</code><p>African Culture</p></div>
+  <div class="endpoint"><code>GET /api/v1000/languages</code><p>Language Network</p></div>
+  <div class="endpoint"><code>GET /api/x402/info</code><p>Payment Information</p></div>
+  <div class="endpoint"><code>GET /api/healthz</code><p>System Health</p></div>
+</section>
+</main>
+<footer><strong>AFRI-CORE XT9</strong><br>SARKIN API NA AFRIKA<br>Built by Sarki · Niamey, Niger · 2026<br>WATERMARK: AFRI-CORE-XT9-2026-SARKI-NIAMEY</footer>
+<script>
+const chatWindow=document.getElementById("chatWindow");
+const question=document.getElementById("question");
+const sendBtn=document.getElementById("sendBtn");
+const chatForm=document.getElementById("chatForm");
+function addMessage(text,type){const div=document.createElement("div");div.className="message "+type;div.textContent=text;chatWindow.appendChild(div);chatWindow.scrollTop=chatWindow.scrollHeight;}
+async function askAI(q){if(!q.trim())return;addMessage("You: "+q,"user-message");question.value="";sendBtn.disabled=true;sendBtn.textContent="WAIT...";const loading=document.createElement("div");loading.className="message";loading.textContent="AFRI-CORE is processing...";chatWindow.appendChild(loading);try{const res=await fetch("/api/ai?q="+encodeURIComponent(q));const data=await res.json();loading.remove();addMessage("AFRI-CORE: "+(data.answer||data.response||data.error||"No response"),"ai-message");if(!res.ok){throw new Error(data.error||"API request failed");}}catch(error){loading.remove();addMessage("Connection error: "+error.message,"error");}finally{sendBtn.disabled=false;sendBtn.textContent="SEND →";question.focus();}}
+chatForm.addEventListener("submit",function(e){e.preventDefault();askAI(question.value);});
+async function checkHealth(){const status=document.getElementById("systemStatus");try{const res=await fetch("/api/healthz");const data=await res.json();status.innerHTML="";const dot=document.createElement("i");status.appendChild(dot);status.appendChild(document.createTextNode(res.ok&&data.ok?" SYSTEM HEALTHY":" SYSTEM ISSUE"));if(!res.ok||!data.ok){status.style.color="#fbbf24";}}catch{status.textContent=" SYSTEM UNAVAILABLE";status.style.color="#ff7777";}}
+checkHealth();
+</script>
+</body>
+</html>

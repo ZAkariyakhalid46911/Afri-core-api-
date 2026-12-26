@@ -1890,4 +1890,12 @@ class XT9Engine:
     9. Learning
     """
 
- VERSION = "1000.0.0"
+VERSION = "1000.0.0"
+
+@app.route("/")
+def home_page():
+    try:
+        with open("index.html", "r", encoding="utf-8") as f:
+            return f.read()
+    except FileNotFoundError:
+        return jsonify({"ok": True, "service": BRAND, "version": "1000.0.0", "message": "AFRI-CORE XT9"})
