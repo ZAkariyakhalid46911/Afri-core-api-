@@ -60,7 +60,11 @@ footer{text-align:center;border-top:1px solid var(--border);padding:30px 15px;ma
 footer strong{color:var(--green)}
 @media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.countries{grid-template-columns:1fr}.container{padding:35px 16px}.hero{padding-top:30px}h1{letter-spacing:-2px}}
 @media(max-width:450px){.grid{grid-template-columns:1fr}.endpoints{grid-template-columns:1fr}.chat-form{flex-direction:column}.chat-form button{padding:14px}.status{font-size:9px}}
-.ai-message{white-space:normal}.ai-message p{margin:.4em 0}.ai-message table{border-collapse:collapse;display:block;overflow-x:auto;margin:.5em 0}.ai-message th,.ai-message td{border:1px solid #2a3a2a;padding:6px 10px;text-align:left}</style>
+.ai-message{white-space:normal}.ai-message p{margin:.4em 0}.ai-message table{border-collapse:collapse;display:block;overflow-x:auto;margin:.5em 0}.ai-message th,.ai-message td{border:1px solid #2a3a2a;padding:6px 10px;text-align:left}
+.message{overflow-wrap:anywhere}
+.message pre{overflow-x:auto;max-width:100%;padding:12px;border-radius:8px}
+.message table{display:block;overflow-x:auto;max-width:100%}
+</style>
 </head>
 <body>
 <nav class="nav">
@@ -125,6 +129,14 @@ function addMessage(text,type){const div=document.createElement("div");div.class
 async function askAI(q){if(!q.trim())return;addMessage("You: "+q,"user-message");question.value="";sendBtn.disabled=true;sendBtn.textContent="WAIT...";const loading=document.createElement("div");loading.className="message";loading.textContent="AFRI-CORE is processing...";chatWindow.appendChild(loading);try{const res=await fetch("/api/ai?q="+encodeURIComponent(q));const data=await res.json();loading.remove();addMessage("AFRI-CORE: "+(data.answer||data.response||data.error||"No response"),"ai-message");if(!res.ok){throw new Error(data.error||"API request failed");}}catch(error){loading.remove();addMessage("Connection error: "+error.message,"error");}finally{sendBtn.disabled=false;sendBtn.textContent="SEND →";question.focus();}}
 chatForm.addEventListener("submit",function(e){e.preventDefault();askAI(question.value);});
 async function checkHealth(){const status=document.getElementById("systemStatus");try{const res=await fetch("/api/healthz");const data=await res.json();status.innerHTML="";const dot=document.createElement("i");status.appendChild(dot);status.appendChild(document.createTextNode(res.ok&&data.ok?" SYSTEM HEALTHY":" SYSTEM ISSUE"));if(!res.ok||!data.ok){status.style.color="#fbbf24";}}catch{status.textContent=" SYSTEM UNAVAILABLE";status.style.color="#ff7777";}}
+
+const proverbBtn=document.createElement("button");
+proverbBtn.id="proverbBtn";
+proverbBtn.textContent="KARIN MAGANA";
+proverbBtn.style.cssText="width:100%;margin-top:10px;padding:12px;background:#052e16;color:#4ade80;border:1px solid #4ade80;border-radius:8px;font-weight:bold";
+chatForm.after(proverbBtn);
+proverbBtn.onclick=async()=>{proverbBtn.disabled=true;proverbBtn.textContent="WAIT...";try{const r=await fetch("/api/proverb");const d=await r.json();const p=d.today||d.proverbs[Math.floor(Math.random()*d.proverbs.length)];addMessage("Karin Magana: **"+p.hausa+"**\n\n"+(p.meaning||""),"ai-message");}catch(e){addMessage("Connection error: "+e.message,"error");}finally{proverbBtn.disabled=false;proverbBtn.textContent="KARIN MAGANA";}};
+
 checkHealth();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script></body>
