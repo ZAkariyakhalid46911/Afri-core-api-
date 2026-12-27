@@ -1899,3 +1899,25 @@ def home_page():
             return f.read()
     except FileNotFoundError:
         return jsonify({"ok": True, "service": BRAND, "version": "1000.0.0", "message": "AFRI-CORE XT9"})
+
+@app.route("/admin/visitors")
+def admin_visitors():
+    key = request.args.get("key", "")
+    if key != ADMIN_TOKEN:
+        return jsonify({"ok": False, "error": "Unauthorized"}), 401
+    try:
+        conn = sqlite3.connect(DB_FILE)
+        cur = conn.cursor()
+        cur.execute("SELECT COUNT(*) FROM visitors")
+        total = cur.fetchone()[0]
+        cur.execute("SELECT timestamp, ip_hash, endpoint, country FROM visitors ORDER BY timestamp DESC LIMIT 50")
+        rows = cur.fetchall()
+        conn.close()
+        return jsonify({
+            "ok": True,
+            "total_visitors": total,
+            "last_50": rows,
+            "built_by": "Sarki, Niamey"
+        })
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
