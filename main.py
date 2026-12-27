@@ -1910,7 +1910,7 @@ def admin_visitors():
         cur = conn.cursor()
         cur.execute("SELECT COUNT(*) FROM visitors")
         total = cur.fetchone()[0]
-        cur.execute("SELECT timestamp, ip_hash, endpoint, country FROM visitors ORDER BY timestamp DESC LIMIT 50")
+        cur.execute("SELECT ts, ip_hash, endpoint, country FROM visitors ORDER BY ts DESC LIMIT 50")
         rows = cur.fetchall()
         conn.close()
         return jsonify({
