@@ -135,7 +135,7 @@ proverbBtn.id="proverbBtn";
 proverbBtn.textContent="KARIN MAGANA";
 proverbBtn.style.cssText="width:100%;margin-top:10px;padding:12px;background:#052e16;color:#4ade80;border:1px solid #4ade80;border-radius:8px;font-weight:bold";
 chatForm.after(proverbBtn);
-proverbBtn.onclick=async()=>{proverbBtn.disabled=true;proverbBtn.textContent="WAIT...";try{const r=await fetch("/api/proverb");const d=await r.json();const p=d.today||d.proverbs[Math.floor(Math.random()*d.proverbs.length)];addMessage("Karin Magana: **"+p.hausa+"**\n\n"+(p.meaning||""),"ai-message");}catch(e){addMessage("Connection error: "+e.message,"error");}finally{proverbBtn.disabled=false;proverbBtn.textContent="KARIN MAGANA";}};
+proverbBtn.onclick=async()=>{proverbBtn.disabled=true;proverbBtn.textContent="WAIT...";try{const r=await fetch("/api/proverb");const d=await r.json();const p=d.proverb;addMessage("Karin Magana: **"+p.hausa+"**\n\n"+(p.meaning||""),"ai-message");}catch(e){addMessage("Connection error: "+e.message,"error");}finally{proverbBtn.disabled=false;proverbBtn.textContent="KARIN MAGANA";}};
 
 checkHealth();
 </script>
