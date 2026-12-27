@@ -714,8 +714,8 @@ def translate():
 
     if not text:
         return jsonify({"ok": False, "error": "Please add ?text=hello&to=ha"}), 400
-    if to_lang not in ("ha", "en"):
-        return jsonify({"ok": False, "error": "Supported: 'ha', 'en'"}), 400
+    if to_lang not in ("ha", "en", "fr"):
+        return jsonify({"ok": False, "error": "Supported: 'ha', 'en', 'fr'"}), 400
 
     lower = text.lower().strip()
 
@@ -735,7 +735,7 @@ def translate():
             "built_by": "Sarki, Niamey",
         })
 
-    target = "Hausa" if to_lang == "ha" else "English"
+    target = {"ha":"Hausa","en":"English","fr":"French"}[to_lang]
     prompt = f"Fassara wannan rubutun zuwa {target} kawai, kada ka ƙara bayani: {text}"
     ai_result, engine = ai_smart(prompt)
     if ai_result:
