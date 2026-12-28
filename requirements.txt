@@ -3,3 +3,4 @@ requests
 gtts
 gunicorn
 groq
+python-dotenv
