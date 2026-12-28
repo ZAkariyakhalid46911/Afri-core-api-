@@ -138,6 +138,72 @@ chatForm.after(proverbBtn);
 proverbBtn.onclick=async()=>{proverbBtn.disabled=true;proverbBtn.textContent="WAIT...";try{const r=await fetch("/api/proverb");const d=await r.json();const p=d.proverb;addMessage("Karin Magana: **"+p.hausa+"**\n\n"+(p.meaning||""),"ai-message");}catch(e){addMessage("Connection error: "+e.message,"error");}finally{proverbBtn.disabled=false;proverbBtn.textContent="KARIN MAGANA";}};
 
 checkHealth();
+async function afriCollect(){const t=document.getElementById('data-in').value.trim();if(!t){document.getElementById('stats-out').textContent='Rubuta data tukuna';return;}const d=await afriGet('/api/data/collect?text='+encodeURIComponent(t)+'&lang='+encodeURIComponent(document.getElementById('lang-in').value)+'&source=shafi');document.getElementById('stats-out').textContent=d.ok?('An ajiye! Jimillar data: '+d.total_data+' | Daraja: $'+d.value_usd):(d.error||'An samu matsala');if(d.ok)document.getElementById('data-in').value='';}
 </script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script></body>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script><script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<section style="max-width:1000px;margin:40px auto;padding:0 16px;font-family:sans-serif">
+<h2 style="color:#f5c542;text-align:center">🌍 AFRI-CORE Dandamali</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+<div style="background:#111;border:1px solid #f5c54255;border-radius:12px;padding:16px">
+<h3 style="color:#f5c542">🔤 Fassarar Harshe</h3>
+<input id="tr-in" placeholder="hello" style="width:65%;padding:8px;border-radius:8px">
+<select id="tr-to" style="padding:8px;border-radius:8px"><option value="ha">Hausa</option><option value="en">English</option><option value="fr">Français</option></select>
+<button onclick="afriTr()" style="margin-top:8px;padding:8px 16px;background:#f5c542;border:0;border-radius:8px;font-weight:bold">Fassara</button>
+<p id="tr-out" style="color:#fff"></p></div>
+<div style="background:#111;border:1px solid #f5c54255;border-radius:12px;padding:16px">
+<h3 style="color:#f5c542">🎭 Fassarar Al'ada</h3>
+<input id="ct-in" placeholder="sannu" style="width:90%;padding:8px;border-radius:8px">
+<button onclick="afriCt()" style="margin-top:8px;padding:8px 16px;background:#f5c542;border:0;border-radius:8px;font-weight:bold">Fassara da Al'ada</button>
+<p id="ct-out" style="color:#fff;white-space:pre-wrap"></p></div>
+<div style="background:#111;border:1px solid #f5c54255;border-radius:12px;padding:16px">
+<h3 style="color:#f5c542">🔢 Lamba zuwa Hausa</h3>
+<input id="num-in" type="number" placeholder="2026" style="width:90%;padding:8px;border-radius:8px">
+<button onclick="afriNum()" style="margin-top:8px;padding:8px 16px;background:#f5c542;border:0;border-radius:8px;font-weight:bold">Mayar</button>
+<p id="num-out" style="color:#fff"></p></div>
+<div style="background:#111;border:1px solid #f5c54255;border-radius:12px;padding:16px">
+<h3 style="color:#f5c542">🌤️ Yanayi</h3>
+<input id="wx-in" placeholder="Niamey" style="width:90%;padding:8px;border-radius:8px">
+<button onclick="afriWx()" style="margin-top:8px;padding:8px 16px;background:#f5c542;border:0;border-radius:8px;font-weight:bold">Duba</button>
+<p id="wx-out" style="color:#fff"></p></div>
+<div style="background:#111;border:1px solid #f5c54255;border-radius:12px;padding:16px">
+<h3 style="color:#f5c542">👑 Girmamawa</h3>
+<button onclick="afriRespect()" style="padding:8px 16px;background:#f5c542;border:0;border-radius:8px;font-weight:bold">Nuna Matakai</button>
+<div id="respect-out" style="color:#fff"></div></div>
+<div style="background:#111;border:1px solid #f5c54255;border-radius:12px;padding:16px">
+<h3 style="color:#f5c542">🗣️ Harsunan Afrika</h3>
+<button onclick="afriLangs()" style="padding:8px 16px;background:#f5c542;border:0;border-radius:8px;font-weight:bold">Nuna Harsuna</button>
+<div id="langs-out" style="color:#fff"></div></div>
+<div style="background:#111;border:1px solid #f5c54255;border-radius:12px;padding:16px">
+<h3 style="color:#f5c542">🏠 Al'adun Hausa</h3>
+<button onclick="afriCulture()" style="padding:8px 16px;background:#f5c542;border:0;border-radius:8px;font-weight:bold">Nuna Kalmomi</button>
+<div id="culture-out" style="color:#fff"></div></div>
+<div style="background:#111;border:1px solid #f5c54255;border-radius:12px;padding:16px">
+<h3 style="color:#f5c542">📊 Data na Afrika</h3>
+<select id="lang-in" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #555;background:#000;color:#fff">
+<option value="ha">Hausa</option>
+<option value="dje">Zarma</option>
+<option value="ff">Fulfulde</option>
+<option value="yo">Yoruba</option>
+<option value="ig">Igbo</option>
+<option value="fr">Faransanci</option>
+<option value="ar">Larabci</option>
+<option value="en">Turanci</option>
+</select>
+<input id="data-in" placeholder="Rubuta data a Hausa..." style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #555;background:#000;color:#fff">
+<button onclick="afriCollect()" style="padding:8px 16px;background:#f5c542;border:0;border-radius:8px;font-weight:bold;margin-right:8px">Aika Data</button>
+<button onclick="afriStats()" style="padding:8px 16px;background:#f5c542;border:0;border-radius:8px;font-weight:bold">Nuna Kididdiga</button>
+<p id="stats-out" style="color:#fff"></p></div>
+</div></section>
+<script>
+async function afriGet(u){const r=await fetch(u);return r.json();}
+async function afriTr(){const t=document.getElementById('tr-in').value,to=document.getElementById('tr-to').value;const d=await afriGet('/api/translate?text='+encodeURIComponent(t)+'&to='+to);document.getElementById('tr-out').textContent=d.translation||d.error||'Babu amsa';}
+async function afriCt(){const t=document.getElementById('ct-in').value;const d=await afriGet('/api/culture-translate?text='+encodeURIComponent(t)+'&to=en');document.getElementById('ct-out').textContent=(d.translation||'').replace(/\*\*/g,'');}
+async function afriNum(){const n=document.getElementById('num-in').value;const d=await afriGet('/api/hausa-number?n='+n);document.getElementById('num-out').textContent=d.hausa||d.error||'';}
+async function afriWx(){const c=document.getElementById('wx-in').value||'Niamey';const d=await afriGet('/api/weather?city='+encodeURIComponent(c));document.getElementById('wx-out').textContent=d.city+': '+d.temp_c+'°C, danshi '+d.humidity_percent+'%, iska '+d.wind_kmh+' km/h';}
+async function afriRespect(){const d=await afriGet('/api/respect');document.getElementById('respect-out').innerHTML=d.levels.map(l=>'<p><b>'+l.level+'</b>: '+l.greeting+'<br><small>'+l.usage+'</small></p>').join('');}
+async function afriLangs(){const d=await afriGet('/api/v1000/languages');document.getElementById('langs-out').innerHTML=d.languages.map(l=>'<p><b>'+l.name+'</b> ('+l.code+') - '+l.speakers+'<br><small>'+l.region+'</small></p>').join('');}
+async function afriCulture(){const d=await afriGet('/api/culture');let h='';for(const k in d.categories){h+='<p><b>'+k+'</b>: '+d.categories[k].description+'</p>';h+=d.categories[k].examples.slice(0,3).map(e=>'<p>'+e.hausa+' = '+e.english+'</p>').join('');}document.getElementById('culture-out').innerHTML=h;}
+async function afriStats(){const d=await afriGet('/api/data/stats');document.getElementById('stats-out').textContent='Jimillar data: '+d.total_data+' | Daraja: $'+d.total_value_usd;}
+</script>
+</body>
 </html>
