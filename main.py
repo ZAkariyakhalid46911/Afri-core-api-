@@ -819,11 +819,21 @@ def weather():
     city = request.args.get("city", "Niamey").strip()[:50]
     coords = COORDS.get(city.casefold())
     if not coords:
-        return jsonify({
-            "ok": False,
-            "error": "Unsupported city",
-            "supported_cities": sorted(COORDS.keys()),
-        }), 400
+        try:
+            g = requests.get(
+                "https://geocoding-api.open-meteo.com/v1/search",
+                params={"name": city, "count": 1, "language": "en", "format": "json"},
+                timeout=HTTP_TIMEOUT,
+            )
+            g.raise_for_status()
+            results = g.json().get("results") or []
+            if results:
+                coords = (results[0]["latitude"], results[0]["longitude"])
+                city = results[0].get("name", city)
+        except Exception:
+            coords = None
+    if not coords:
+        return jsonify({"ok": False, "error": "City not found"}), 404
 
     try:
         r = requests.get(
