@@ -1933,3 +1933,42 @@ def admin_visitors():
         })
     except Exception as e:
         return jsonify({"ok": False, "error": str(e)}), 500
+
+@app.route("/api/index")
+def api_index():
+    return jsonify({
+        "ok": True,
+        "service": "AFRI-CORE XT9",
+        "version": "1000.0.0",
+        "total_endpoints": 29,
+        "endpoints": [
+            {"path": "/api/healthz", "method": "GET", "desc": "Health check"},
+            {"path": "/api/translate?text=hello&to=ha", "method": "GET", "desc": "Translate"},
+            {"path": "/api/culture-translate?text=...", "method": "GET", "desc": "Culture translate"},
+            {"path": "/api/hausa-number?n=2025", "method": "GET", "desc": "Number to Hausa"},
+            {"path": "/api/weather?city=Kano", "method": "GET", "desc": "Weather"},
+            {"path": "/api/ai?q=hello", "method": "GET", "desc": "AI (Groq + DeepSeek)"},
+            {"path": "/api/hausa-ai?q=hello", "method": "GET", "desc": "Hausa AI"},
+            {"path": "/api/pay", "method": "GET", "desc": "Payment info"},
+            {"path": "/api/pay/submit", "method": "POST", "desc": "Submit payment"},
+            {"path": "/api/via-x402?text=hello&endpoint=translate", "method": "GET", "desc": "x402 payment"},
+            {"path": "/api/x402/info", "method": "GET", "desc": "x402 info"},
+            {"path": "/admin/payments?key=ADMIN_TOKEN", "method": "GET", "desc": "Admin payments"},
+            {"path": "/admin/verify?key=ADMIN_TOKEN&id=...", "method": "GET", "desc": "Verify payment"},
+            {"path": "/api/voice/speak?text=Sannu&lang=ha", "method": "GET", "desc": "Voice speak"},
+            {"path": "/api/voice/chat?text=Yaya kake&lang=ha", "method": "GET", "desc": "Voice chat"},
+            {"path": "/api/voice/info", "method": "GET", "desc": "Voice info"},
+            {"path": "/api/voice/listen", "method": "POST", "desc": "Voice listen"},
+            {"path": "/api/data/collect", "method": "GET", "desc": "Data collect"},
+            {"path": "/api/data/stats", "method": "GET", "desc": "Data stats"},
+            {"path": "/api/data/sell", "method": "GET", "desc": "Data sell"},
+            {"path": "/api/data/price", "method": "GET", "desc": "Data price"},
+            {"path": "/api/culture", "method": "GET", "desc": "Culture"},
+            {"path": "/api/respect", "method": "GET", "desc": "Respect levels"},
+            {"path": "/api/proverb", "method": "GET", "desc": "Proverbs"},
+            {"path": "/api/v1000/translate/<lang>", "method": "GET", "desc": "Translate to language"},
+            {"path": "/api/v1000/languages", "method": "GET", "desc": "Languages"},
+            {"path": "/admin/visitors?key=ADMIN_TOKEN", "method": "GET", "desc": "Visitors dashboard"}
+        ],
+        "built_by": "Sarki, Niamey"
+    })

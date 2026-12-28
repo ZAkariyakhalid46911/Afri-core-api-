@@ -205,5 +205,23 @@ async function afriLangs(){const d=await afriGet('/api/v1000/languages');documen
 async function afriCulture(){const d=await afriGet('/api/culture');let h='';for(const k in d.categories){h+='<p><b>'+k+'</b>: '+d.categories[k].description+'</p>';h+=d.categories[k].examples.slice(0,3).map(e=>'<p>'+e.hausa+' = '+e.english+'</p>').join('');}document.getElementById('culture-out').innerHTML=h;}
 async function afriStats(){const d=await afriGet('/api/data/stats');document.getElementById('stats-out').textContent='Jimillar data: '+d.total_data+' | Daraja: $'+d.total_value_usd;}
 </script>
+
+<h2 class="section-title">Dukkan <span>Endpoints (29)</span></h2>
+<section class="endpoints" id="allEndpoints">
+  <div class="endpoint"><code>Loading...</code></div>
+</section>
+<script>
+fetch('/api/index').then(r => r.json()).then(data => {
+  const c = document.getElementById('allEndpoints');
+  c.innerHTML = '';
+  data.endpoints.forEach(ep => {
+    const d = document.createElement('div');
+    d.className = 'endpoint';
+    d.innerHTML = `<code>${ep.method} ${ep.path}</code><p>${ep.desc}</p>`;
+    c.appendChild(d);
+  });
+});
+</script>
+
 </body>
 </html>
