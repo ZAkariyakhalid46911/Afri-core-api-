@@ -10,6 +10,8 @@ Run: python main.py
 """
 
 import os
+from dotenv import load_dotenv
+load_dotenv()
 import re
 import time
 import json
