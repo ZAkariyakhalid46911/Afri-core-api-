@@ -1968,7 +1968,9 @@ def api_index():
             {"path": "/api/proverb", "method": "GET", "desc": "Proverbs"},
             {"path": "/api/v1000/translate/<lang>", "method": "GET", "desc": "Translate to language"},
             {"path": "/api/v1000/languages", "method": "GET", "desc": "Languages"},
-            {"path": "/admin/visitors?key=ADMIN_TOKEN", "method": "GET", "desc": "Visitors dashboard"}
+            {"path": "/admin/visitors?key=ADMIN_TOKEN", "method": "GET", "desc": "Visitors dashboard"},
+            {"path": "/api/", "method": "GET", "desc": "API root"},
+            {"path": "/api/index", "method": "GET", "desc": "All endpoints index"}
         ],
         "built_by": "Sarki, Niamey"
     })
