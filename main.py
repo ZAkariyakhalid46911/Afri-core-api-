@@ -1954,7 +1954,7 @@ def api_index():
             {"path": "/api/via-x402?text=hello&endpoint=translate", "method": "GET", "desc": "x402 payment"},
             {"path": "/api/x402/info", "method": "GET", "desc": "x402 info"},
             {"path": "/admin/payments?key=ADMIN_TOKEN", "method": "GET", "desc": "Admin payments"},
-            {"path": "/admin/verify?key=ADMIN_TOKEN&id=...", "method": "GET", "desc": "Verify payment"},
+            {"path": "/admin/verify?key=ADMIN_TOKEN&id=1", "method": "GET", "desc": "Verify payment"},
             {"path": "/api/voice/speak?text=Sannu&lang=ha", "method": "GET", "desc": "Voice speak"},
             {"path": "/api/voice/chat?text=Yaya%20kake&lang=ha", "method": "GET", "desc": "Voice chat"},
             {"path": "/api/voice/info", "method": "GET", "desc": "Voice info"},
