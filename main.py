@@ -1809,7 +1809,7 @@ AFRICAN_LANGUAGES = {
 }
 
 
-@app.route("/api/v1000/translate/ha?text=hello")
+@app.route("/api/v1000/translate/ha")
 @rate_limit(30, 300)
 def translate_african(lang):
     """Fassara zuwa harsunan Afirka 6"""
