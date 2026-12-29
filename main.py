@@ -1328,7 +1328,7 @@ def voice_chat():
     lang = request.args.get("lang", "ha").strip().lower()
 
     if not text:
-        return jsonify({"ok": False, "error": "Provide ?text=Yaya kake"}), 400
+        return jsonify({"ok": False, "error": "Provide ?text=Yaya%20kake"}), 400
 
     # Sami amsa daga AI (ko dictionary)
     answer, engine = ai_smart(text)
@@ -1399,7 +1399,7 @@ def voice_info():
         },
         "endpoints": {
             "speak": "/api/voice/speak?text=Sannu&lang=ha",
-            "chat": "/api/voice/chat?text=Yaya kake&lang=ha",
+            "chat": "/api/voice/chat?text=Yaya%20kake&lang=ha",
         },
         "languages": ["ha", "en", "fr", "ar", "yo", "ig", "dje", "ff", "pcm"],
         "built_by": "Sarki, Niamey",
@@ -1809,7 +1809,7 @@ AFRICAN_LANGUAGES = {
 }
 
 
-@app.route("/api/v1000/translate/<lang>")
+@app.route("/api/v1000/translate/ha?text=hello")
 @rate_limit(30, 300)
 def translate_african(lang):
     """Fassara zuwa harsunan Afirka 6"""
@@ -1944,7 +1944,7 @@ def api_index():
         "endpoints": [
             {"path": "/api/healthz", "method": "GET", "desc": "Health check"},
             {"path": "/api/translate?text=hello&to=ha", "method": "GET", "desc": "Translate"},
-            {"path": "/api/culture-translate?text=...", "method": "GET", "desc": "Culture translate"},
+            {"path": "/api/culture-translate?text=hello", "method": "GET", "desc": "Culture translate"},
             {"path": "/api/hausa-number?n=2025", "method": "GET", "desc": "Number to Hausa"},
             {"path": "/api/weather?city=Kano", "method": "GET", "desc": "Weather"},
             {"path": "/api/ai?q=hello", "method": "GET", "desc": "AI (Groq + DeepSeek)"},
@@ -1956,20 +1956,20 @@ def api_index():
             {"path": "/admin/payments?key=ADMIN_TOKEN", "method": "GET", "desc": "Admin payments"},
             {"path": "/admin/verify?key=ADMIN_TOKEN&id=...", "method": "GET", "desc": "Verify payment"},
             {"path": "/api/voice/speak?text=Sannu&lang=ha", "method": "GET", "desc": "Voice speak"},
-            {"path": "/api/voice/chat?text=Yaya kake&lang=ha", "method": "GET", "desc": "Voice chat"},
+            {"path": "/api/voice/chat?text=Yaya%20kake&lang=ha", "method": "GET", "desc": "Voice chat"},
             {"path": "/api/voice/info", "method": "GET", "desc": "Voice info"},
             {"path": "/api/voice/listen", "method": "POST", "desc": "Voice listen"},
-            {"path": "/api/data/collect", "method": "GET", "desc": "Data collect"},
+            {"path": "/api/data/collect?text=hello", "method": "GET", "desc": "Data collect"},
             {"path": "/api/data/stats", "method": "GET", "desc": "Data stats"},
             {"path": "/api/data/sell", "method": "GET", "desc": "Data sell"},
             {"path": "/api/data/price", "method": "GET", "desc": "Data price"},
             {"path": "/api/culture", "method": "GET", "desc": "Culture"},
             {"path": "/api/respect", "method": "GET", "desc": "Respect levels"},
             {"path": "/api/proverb", "method": "GET", "desc": "Proverbs"},
-            {"path": "/api/v1000/translate/<lang>", "method": "GET", "desc": "Translate to language"},
+            {"path": "/api/v1000/translate/ha?text=hello", "method": "GET", "desc": "Translate to language"},
             {"path": "/api/v1000/languages", "method": "GET", "desc": "Languages"},
             {"path": "/admin/visitors?key=ADMIN_TOKEN", "method": "GET", "desc": "Visitors dashboard"},
-            {"path": "/api/", "method": "GET", "desc": "API root"},
+            {"path": "/", "method": "GET", "desc": "Homepage"},
             {"path": "/api/index", "method": "GET", "desc": "All endpoints index"}
         ],
         "built_by": "Sarki, Niamey"
