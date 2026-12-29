@@ -1809,7 +1809,7 @@ AFRICAN_LANGUAGES = {
 }
 
 
-@app.route("/api/v1000/translate/ha")
+@app.route("/api/v1000/translate/<lang>")
 @rate_limit(30, 300)
 def translate_african(lang):
     """Fassara zuwa harsunan Afirka 6"""
@@ -1966,7 +1966,7 @@ def api_index():
             {"path": "/api/culture", "method": "GET", "desc": "Culture"},
             {"path": "/api/respect", "method": "GET", "desc": "Respect levels"},
             {"path": "/api/proverb", "method": "GET", "desc": "Proverbs"},
-            {"path": "/api/v1000/translate/ha?text=hello", "method": "GET", "desc": "Translate to language"},
+            {"path": "/api/v1000/translate/hausa?text=hello", "method": "GET", "desc": "Translate to language"},
             {"path": "/api/v1000/languages", "method": "GET", "desc": "Languages"},
             {"path": "/admin/visitors?key=ADMIN_TOKEN", "method": "GET", "desc": "Visitors dashboard"},
             {"path": "/", "method": "GET", "desc": "Homepage"},
