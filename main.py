@@ -1974,3 +1974,79 @@ def api_index():
         ],
         "built_by": "Sarki, Niamey"
     })
+
+# ============================================================
+# VOICE AGENT - Sarki Zakareeyya
+# ============================================================
+
+agent_memory = []
+agent_learned = []
+
+AGENT_SYSTEM = (
+    "Kai ne AFRI-CORE Voice Agent. "
+    "Kana magana da Sarki Zakareeyya, wanda ya gina ka. "
+    "Ka amsa da Hausa, a takaice, cikin girmamawa. "
+    "Kada ka yi dogon bayani sai an tambaye ka. "
+    "Idan ba ka sani ba, ka fada gaskiya."
+)
+
+def ai_with_fallback(question, system_prompt):
+    try:
+        ans = ai_groq(question, system_prompt=system_prompt)
+        if ans:
+            return ans, "GROQ"
+    except Exception:
+        pass
+    try:
+        ans = ai_deepseek(system_prompt + "\n\nTambaya: " + question)
+        if ans:
+            return ans, "DEEPSEEK"
+    except Exception:
+        pass
+    return (
+        "Na ji ka Sarki, amma AI engine din yanzu ba ya amsa. "
+        "Za a sake gwadawa nan gaba.",
+        "fallback"
+    )
+
+@app.route("/api/voice/agent", methods=["POST", "GET"])
+def voice_agent():
+    data = request.get_json(silent=True) or {}
+    question = (
+        data.get("text")
+        or data.get("question")
+        or request.args.get("text")
+        or ""
+    ).strip()
+    if not question:
+        return jsonify({
+            "ok": False,
+            "error": "Aika text, misali: ?text=Sannu"
+        }), 400
+
+    history = "\n".join(
+        "Sarki: " + m["q"] + "\nAgent: " + m["a"]
+        for m in agent_memory[-5:]
+    )
+    system_prompt = AGENT_SYSTEM
+    if history:
+        system_prompt += "\n\nTattaunawar baya:\n" + history
+
+    answer, engine = ai_with_fallback(question, system_prompt)
+
+    agent_memory.append({
+        "q": question,
+        "a": answer,
+        "engine": engine,
+        "time": int(time.time())
+    })
+    del agent_memory[:-20]
+
+    return jsonify({
+        "ok": True,
+        "question": question,
+        "answer": answer,
+        "engine": engine,
+        "audio_url": "/api/voice/speak?text=" + quote(answer),
+        "memory": len(agent_memory)
+    })
