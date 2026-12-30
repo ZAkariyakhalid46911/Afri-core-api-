@@ -1430,7 +1430,7 @@ def voice_listen():
             "https://api.groq.com/openai/v1/audio/transcriptions",
             headers={"Authorization": f"Bearer {WHISPER_KEY}"},
             files={"file": (audio.filename or "audio.ogg", audio.stream, audio.mimetype or "audio/ogg")},
-            data={"model": "whisper-large-v3", "language": "ha"},
+            data={"model": "whisper-large-v3", "language": "ha", "temperature": "0", "prompt": "Wannan magana ce a harshen Hausa. Assalamu alaikum wa rahmatullah. Sannu, Barka da zuwa, Yaya kake, Ina kwana, Na gode, Mashallah. Zakareeyya, Niamey, Nijar, Hausa, Afri-Core, XT9, malam, aboki, iyali, lafiya, aiki, makaranta."},
             timeout=60,
         )
         if r.ok:
