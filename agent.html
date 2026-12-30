@@ -1,0 +1,389 @@
+
+AGENT_PAGE = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050b0a">
+<title>AFRI-CORE XT9 | Quantum Intelligence</title>
+
+<style>
+:root{
+ --bg:#050b0a;
+ --panel:#0b1714;
+ --green:#00f5a0;
+ --cyan:#00d9ff;
+ --gold:#e8c45b;
+ --muted:#819b91;
+ --border:rgba(0,245,160,.17);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:#eafff5;
+ font-family:Inter,system-ui,sans-serif;
+ min-height:100vh;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 50% 35%,#063b2c 0%,transparent 55%),
+ radial-gradient(ellipse at 90% 90%,#002c30 0%,transparent 45%),
+ #050b0a;
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ opacity:.12;pointer-events:none;
+ background-image:
+ linear-gradient(rgba(0,245,160,.12) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(0,245,160,.12) 1px,transparent 1px);
+ background-size:38px 38px;
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:17px 5%;border-bottom:1px solid var(--border);
+ background:rgba(5,11,10,.8);backdrop-filter:blur(18px);
+ position:sticky;top:0;z-index:10;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:42px;height:42px;border:1px solid var(--green);
+ border-radius:13px;display:grid;place-items:center;
+ color:var(--green);font-weight:900;font-size:22px;
+ box-shadow:0 0 20px #00f5a033;
+}
+.brand strong{letter-spacing:2px;font-size:14px}
+.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px}
+.status{font-size:10px;color:var(--green)}
+.dot{
+ display:inline-block;width:7px;height:7px;
+ background:var(--green);border-radius:50%;
+ box-shadow:0 0 12px var(--green);margin-right:6px;
+}
+main{max-width:1050px;margin:auto;padding:35px 17px 130px}
+.hero{text-align:center}
+.eyebrow{
+ color:var(--gold);font-size:10px;letter-spacing:5px;
+ margin:15px 0;
+}
+h1{
+ font-size:clamp(28px,6vw,53px);
+ letter-spacing:-2px;margin:10px 0;
+}
+h1 span{
+ color:var(--green);
+ text-shadow:0 0 25px #00f5a055;
+}
+.subtitle{color:var(--muted);font-size:13px}
+.core{
+ position:relative;width:240px;height:240px;
+ margin:25px auto 35px;display:grid;place-items:center;
+}
+.orbit{
+ position:absolute;width:100%;height:100%;
+ border:1px solid #00f5a044;border-radius:50%;
+ transform:rotateX(65deg);
+ animation:rotate 12s linear infinite;
+}
+.orbit:nth-child(2){
+ width:78%;height:78%;border-color:#00d9ff55;
+ animation-duration:8s;animation-direction:reverse;
+}
+.orbit:nth-child(3){
+ width:55%;height:55%;border-color:#e8c45b55;
+ animation-duration:6s;
+}
+@keyframes rotate{to{transform:rotateX(65deg) rotateZ(360deg)}}
+.core-center{
+ width:90px;height:90px;border-radius:50%;
+ display:grid;place-items:center;
+ background:radial-gradient(circle,#0b6145,#061b15);
+ border:1px solid var(--green);
+ box-shadow:0 0 30px #00f5a044, inset 0 0 25px #00f5a033;
+ font-size:32px;
+}
+.core-center.active{
+ animation:pulse 1s infinite alternate;
+}
+@keyframes pulse{
+ to{box-shadow:0 0 60px #00f5a099, inset 0 0 30px #00f5a066}
+}
+.section-title{
+ font-size:11px;color:var(--gold);
+ letter-spacing:3px;margin:30px 0 12px;
+}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.card{
+ background:linear-gradient(145deg,#10221c,#08110f);
+ border:1px solid var(--border);border-radius:15px;
+ padding:16px;
+}
+.card strong{font-size:12px}
+.card p{font-size:10px;color:var(--muted);line-height:1.6}
+.value{color:var(--green);font-size:12px}
+.chatbox{
+ margin-top:25px;border:1px solid #00f5a055;
+ border-radius:20px;overflow:hidden;
+ background:rgba(7,19,15,.92);
+ box-shadow:0 0 40px #00f5a00b;
+}
+.chathead{
+ padding:17px;border-bottom:1px solid var(--border);
+ display:flex;justify-content:space-between;align-items:center;
+}
+.chathead strong{font-size:12px;letter-spacing:2px}
+.chathead small{color:var(--green);font-size:9px}
+#chat{
+ height:320px;overflow-y:auto;padding:16px;
+ display:flex;flex-direction:column;gap:12px;
+}
+.msg{
+ padding:12px 15px;border-radius:13px;
+ max-width:88%;font-size:13px;line-height:1.6;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.me{
+ align-self:flex-end;background:#103d31;
+ border:1px solid #00f5a044;
+}
+.bot{
+ align-self:flex-start;background:#101c18;
+ border:1px solid #e8c45b44;
+}
+.bot small{display:block;color:var(--gold);font-size:9px;margin-top:8px}
+.controls{
+ display:flex;gap:9px;padding:13px;
+ border-top:1px solid var(--border);
+}
+input{
+ flex:1;min-width:0;padding:14px;
+ border-radius:12px;border:1px solid var(--border);
+ background:#030b08;color:white;font-size:14px;outline:none;
+}
+input:focus{border-color:var(--green)}
+button{
+ border:0;border-radius:12px;padding:12px 17px;
+ background:var(--green);color:#03120b;
+ font-weight:800;cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:wait}
+#mic{
+ background:#102d23;color:var(--green);
+ border:1px solid var(--green);font-size:18px;
+}
+#mic.listening{background:#7c2424;color:white}
+.footer{text-align:center;color:#55756a;font-size:9px;margin-top:30px}
+@media(max-width:600px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .core{width:200px;height:200px}
+ .controls{gap:6px}
+ .controls button{padding:12px}
+ .msg{max-width:95%}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="brand">
+  <div class="logo">A</div>
+  <div>
+   <strong>AFRI-CORE</strong>
+   <small>XT9 QUANTUM INTELLIGENCE</small>
+  </div>
+ </div>
+ <div class="status"><span class="dot"></span>AI INTERFACE</div>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="eyebrow">AFRICAN INTELLIGENCE INITIATIVE</div>
+  <h1>BEYOND <span>INTELLIGENCE.</span></h1>
+  <p class="subtitle">
+   Quantum-inspired interface • Neural processing • Voice intelligence
+  </p>
+
+  <div class="core" id="core">
+   <div class="orbit"></div>
+   <div class="orbit"></div>
+   <div class="orbit"></div>
+   <div class="core-center" id="coreCenter">✦</div>
+  </div>
+ </section>
+
+ <div class="section-title">SYSTEM ARCHITECTURE</div>
+ <section class="grid">
+  <div class="card">
+   <strong>🧠 NEURAL ENGINE</strong>
+   <p>AI language processing</p>
+   <div class="value">XT9 INTELLIGENCE</div>
+  </div>
+  <div class="card">
+   <strong>⚛️ QUANTUM DESIGN</strong>
+   <p>Physics-inspired visualization</p>
+   <div class="value">ORBITAL SYSTEM</div>
+  </div>
+  <div class="card">
+   <strong>🌍 LANGUAGE CORE</strong>
+   <p>African language interface</p>
+   <div class="value">MULTILINGUAL</div>
+  </div>
+  <div class="card">
+   <strong>🎙️ VOICE ENGINE</strong>
+   <p>Speech recognition interface</p>
+   <div class="value" id="voiceStatus">STANDBY</div>
+  </div>
+  <div class="card">
+   <strong>🔐 SECURITY LAYER</strong>
+   <p>Backend-controlled protection</p>
+   <div class="value">CONNECTED VIA API</div>
+  </div>
+  <div class="card">
+   <strong>⚡ API GATEWAY</strong>
+   <p>AFRI-CORE intelligence endpoint</p>
+   <div class="value">XT9 INTERFACE</div>
+  </div>
+ </section>
+
+ <section class="chatbox">
+  <div class="chathead">
+   <strong>✦ XT9 AI ASSISTANT</strong>
+   <small id="engineStatus">READY</small>
+  </div>
+
+  <div id="chat" aria-live="polite">
+   <div class="msg bot">
+    Sannu! Ni ne AFRI-CORE XT9 Voice Agent.
+    Me kake son mu tattauna?
+    <small>XT9 ASSISTANT</small>
+   </div>
+  </div>
+
+  <div class="controls">
+   <button id="mic" aria-label="Voice input">🎤</button>
+   <input id="txt" placeholder="Rubuta saƙonka a nan..." autocomplete="off">
+   <button id="send">AIKA</button>
+  </div>
+ </section>
+
+ <div class="footer">
+  AFRI-CORE XT9 • BUILT FROM AFRICA • CONNECTED TO THE WORLD
+  <br><br>
+  WATERMARK: AFRI-CORE-XT9-2026-SARKI-NIAMEY
+ </div>
+</main>
+
+<script>
+const chat=document.getElementById('chat');
+const txt=document.getElementById('txt');
+const send=document.getElementById('send');
+const mic=document.getElementById('mic');
+const core=document.getElementById('coreCenter');
+const voiceStatus=document.getElementById('voiceStatus');
+const engineStatus=document.getElementById('engineStatus');
+
+function add(text,cls,engine){
+ const d=document.createElement('div');
+ d.className='msg '+cls;
+ d.textContent=text;
+ if(engine){
+  const s=document.createElement('small');
+  s.textContent=engine;
+  d.appendChild(s);
+ }
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+ return d;
+}
+
+async function ask(q){
+ if(!q.trim()||send.disabled)return;
+ add(q,'me');
+ txt.value='';
+ send.disabled=true;
+ engineStatus.textContent='PROCESSING...';
+ core.classList.add('active');
+
+ const wait=add('AFRI-CORE yana sarrafa buƙatarka...','bot');
+
+ try{
+  const response=await fetch('/api/voice/agent',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({text:q})
+  });
+
+  if(!response.ok)throw new Error('HTTP '+response.status);
+
+  const data=await response.json();
+  if(!data.answer)throw new Error('Backend bai dawo da amsa ba.');
+
+  wait.textContent=data.answer;
+  const tag=document.createElement('small');
+  tag.textContent=data.engine||'AFRI-CORE XT9';
+  wait.appendChild(tag);
+
+  if(data.audio_url){
+   const audio=new Audio(data.audio_url);
+   audio.play().catch(()=>{});
+  }
+  engineStatus.textContent='RESPONSE RECEIVED';
+
+ }catch(error){
+  wait.textContent='Ba a samu amsa ba: '+error.message;
+  engineStatus.textContent='CONNECTION ERROR';
+ }finally{
+  send.disabled=false;
+  core.classList.remove('active');
+  chat.scrollTop=chat.scrollHeight;
+ }
+}
+
+send.addEventListener('click',()=>ask(txt.value));
+txt.addEventListener('keydown',e=>{
+ if(e.key==='Enter')ask(txt.value);
+});
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recognition=null;
+
+mic.addEventListener('click',()=>{
+ if(!SR){
+  alert('Browser bai tallafa wa Speech Recognition ba.');
+  return;
+ }
+ if(recognition){
+  recognition.stop();
+  return;
+ }
+
+ recognition=new SR();
+ recognition.lang='ha-NG';
+ recognition.interimResults=false;
+
+ recognition.onstart=()=>{
+  mic.classList.add('listening');
+  voiceStatus.textContent='LISTENING';
+ };
+
+ recognition.onresult=e=>{
+  txt.value=e.results[0][0].transcript;
+  ask(txt.value);
+ };
+
+ recognition.onerror=()=>{
+  voiceStatus.textContent='VOICE ERROR';
+ };
+
+ recognition.onend=()=>{
+  mic.classList.remove('listening');
+  voiceStatus.textContent='STANDBY';
+  recognition=null;
+ };
+
+ recognition.start();
+});
+</script>
+</body>
+</html>

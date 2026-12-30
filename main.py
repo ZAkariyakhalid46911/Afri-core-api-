@@ -2050,3 +2050,8 @@ def voice_agent():
         "audio_url": "/api/voice/speak?text=" + quote(answer),
         "memory": len(agent_memory)
     })
+
+@app.route("/agent")
+def agent_page():
+    with open("agent.html", encoding="utf-8") as f:
+        return f.read()
