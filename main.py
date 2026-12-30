@@ -32,7 +32,7 @@ from flask import (
 
 # ============ APP ============
 app = Flask(__name__)
-app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
+app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024
 
 # ============ CONFIG ============
 BRAND = os.getenv("AFRI_BRAND", "AFRI-CORE")
