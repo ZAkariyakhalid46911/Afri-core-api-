@@ -1237,7 +1237,7 @@ except ImportError:
 
 # ============ VOICE CONFIG ============
 ELEVENLABS_KEY = os.getenv("ELEVENLABS_KEY", "")
-WHISPER_KEY = os.getenv("WHISPER_KEY", "")
+WHISPER_KEY = os.getenv("WHISPER_KEY", "") or os.getenv("GROQ_API_KEY", "")
 VOICE_ENABLED = os.getenv("VOICE_ENABLED", "true").lower() == "true"
 
 
@@ -1427,10 +1427,10 @@ def voice_listen():
     audio = request.files["audio"]
     try:
         r = requests.post(
-            "https://api.openai.com/v1/audio/transcriptions",
+            "https://api.groq.com/openai/v1/audio/transcriptions",
             headers={"Authorization": f"Bearer {WHISPER_KEY}"},
-            files={"file": audio},
-            data={"model": "whisper-1", "language": "ha"},
+            files={"file": (audio.filename or "audio.ogg", audio.stream, audio.mimetype or "audio/ogg")},
+            data={"model": "whisper-large-v3", "language": "ha"},
             timeout=60,
         )
         if r.ok:

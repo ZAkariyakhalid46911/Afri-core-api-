@@ -276,5 +276,36 @@ window.openEp = function(method, path){
   };
 };
 </script>
+
+<script>
+(function(){
+  const oldOpen = window.openEp;
+  const file = document.createElement("input");
+  file.type = "file";
+  file.accept = "audio/*";
+  file.id = "epFile";
+  file.style.display = "none";
+  document.getElementById("epBody").before(file);
+
+  window.openEp = function(method, path){
+    oldOpen(method, path);
+    const isListen = path.includes("/api/voice/listen");
+    file.style.display = isListen ? "block" : "none";
+    document.getElementById("epBody").style.display = isListen ? "none" : "block";
+    if(!isListen) return;
+    document.getElementById("epSend").onclick = async () => {
+      const out = document.getElementById("epOut");
+      if(!file.files[0]){ out.textContent = "Zabi file din murya tukuna"; return; }
+      out.textContent = "Ana sauraro...";
+      const fd = new FormData();
+      fd.append("audio", file.files[0]);
+      try{
+        const r = await fetch("/api/voice/listen", {method:"POST", body:fd});
+        out.textContent = r.status + "\n" + (await r.text());
+      }catch(e){ out.textContent = "Kuskure: " + e; }
+    };
+  };
+})();
+</script>
 </body>
 </html>
