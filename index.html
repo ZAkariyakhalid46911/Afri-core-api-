@@ -217,11 +217,64 @@ fetch('/api/index').then(r => r.json()).then(data => {
   data.endpoints.forEach(ep => {
     const d = document.createElement('div');
     d.className = 'endpoint';
-    d.innerHTML = `<code>${ep.method} ${ep.path}</code><p>${ep.desc}</p>`;
+    d.innerHTML = `<code>${ep.method} ${ep.path}</code><p>${ep.desc}</p><small>Danna don budewa / gwadawa</small>`;
+d.style.cursor = "pointer";
+d.onclick = () => window.openEp(ep.method, ep.path);
     c.appendChild(d);
   });
 });
 </script>
 
+
+<div id="epModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9999;padding:20px;overflow:auto">
+  <div style="background:#111;color:#eee;max-width:700px;margin:auto;padding:20px;border-radius:12px">
+    <h3 id="epTitle"></h3>
+    <p>Data da za a aika (JSON):</p>
+    <textarea id="epBody" rows="6" style="width:100%"></textarea>
+    <br><br>
+    <button id="epSend">Aika</button>
+    <button onclick="document.getElementById('epModal').style.display='none'">Rufe</button>
+    <pre id="epOut" style="white-space:pre-wrap;margin-top:15px"></pre>
+  </div>
+</div>
+<script>
+const samples = {
+  "/api/ai": {prompt:"Sannu, menene Hausa?"},
+  "/api/voice/chat": {text:"Sannu, yaya kake?"},
+  "/api/voice/speak": {text:"Sannu da zuwa Afri Core"},
+  "/api/voice/listen": {audio_url:""},
+  "/api/pay/submit": {txid:"", amount:9},
+  "/api/data/collect": {text:"Misalin rubutun Hausa", source:"dashboard"}
+};
+window.openEp = function(method, path){
+  const clean = path.split("?")[0];
+  if(method === "GET"){
+    let url = path
+      .replace("number=...", "number=1234")
+      .replace("text=...", "text=" + encodeURIComponent("Ina son zuwa gida"))
+      .replace("city=...", "city=Niamey")
+      .replace("lang=ha", "lang=ha");
+    window.open(url, "_blank");
+    return;
+  }
+  document.getElementById("epModal").style.display = "block";
+  document.getElementById("epTitle").textContent = method + " " + clean;
+  document.getElementById("epBody").value =
+    JSON.stringify(samples[clean] || {text:"Sannu"}, null, 2);
+  document.getElementById("epOut").textContent = "";
+  document.getElementById("epSend").onclick = async () => {
+    const out = document.getElementById("epOut");
+    out.textContent = "Ana jira... server na iya daukar sakan 50 idan yana barci";
+    try{
+      const r = await fetch(clean, {
+        method: method,
+        headers: {"Content-Type":"application/json"},
+        body: document.getElementById("epBody").value
+      });
+      out.textContent = r.status + "\n" + (await r.text());
+    }catch(e){ out.textContent = "Kuskure: " + e; }
+  };
+};
+</script>
 </body>
 </html>
