@@ -384,5 +384,27 @@ mic.addEventListener('click',()=>{
  recognition.start();
 });
 </script>
+
+<div id="tools" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px">
+</div>
+<script>
+const TOOLS=[["Lafiya","/api/healthz"],["Yanayi","/api/weather"],["Karin Magana","/api/proverb"],["Al'ada","/api/culture"],["Girmamawa","/api/respect"],["Murya","/api/voice/info"],["Bayanan Data","/api/data/stats"],["Farashin Data","/api/data/price"],["Harsuna v1000","/api/v1000/languages"],["Jerin API","/api/index"]];
+const box=document.getElementById('tools');
+TOOLS.forEach(([name,url])=>{
+  const b=document.createElement('button');
+  b.textContent=name;
+  b.style.cssText='background:#06281c;color:#ffd76a;border:1px solid #c9a227;border-radius:20px;padding:8px 14px;font-size:13px';
+  b.onclick=async()=>{
+    b.textContent=name+' ...';
+    try{
+      const r=await fetch(url);
+      const t=await r.text();
+      alert(name+'\n'+t.slice(0,900));
+    }catch(e){alert(name+': '+e)}
+    b.textContent=name;
+  };
+  box.appendChild(b);
+});
+</script>
 </body>
 </html>
