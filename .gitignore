@@ -4,3 +4,7 @@ __pycache__/
 *.sqlite3
 *.bak
 *.save*
+main_backup.py
+*.bak
+data/
+*.sqlite3

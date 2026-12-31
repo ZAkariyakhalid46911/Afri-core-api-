@@ -36,7 +36,7 @@ app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024
 
 # ============ CONFIG ============
 BRAND = os.getenv("AFRI_BRAND", "AFRI-CORE")
-SITE_URL = os.getenv(
+SITE_URL = os.getenv("SITE_URL", "https://afri-core-api.onrender.com")
     "AFRI_URL",
     "https://afri-core-api--zakariykhalid.replit.app"
 ).rstrip("/")
@@ -63,8 +63,8 @@ PRICE_XOF = 10000
 PRICE_USD = 9
 
 # ============ ADMIN ============
-ADMIN_TOKEN = os.getenv("AFRI_ADMIN_TOKEN", "Sarki2026")
-AFRI_SALT = os.getenv("AFRI_SALT", "afri-core-2026-secret")
+ADMIN_TOKEN = os.getenv("AFRI_ADMIN_TOKEN", "")
+AFRI_SALT = os.getenv("AFRI_SALT", "afri-core")
 
 # ============ DATABASE ============
 DB_FILE = os.getenv("AFRI_DB_FILE", "afri_core_v1000.sqlite3")
