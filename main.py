@@ -1008,11 +1008,11 @@ button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;backg
 </select>
 <label>Reference / TXID</label>
 <input id="reference" placeholder="Lambar reference din biyan">
-<button id="btn" onclick="send()">Aika Shaida v99</button>
+<button id="btn" onclick="send()">Aika Shaida v100</button>
 <div id="result"></div>
 </div>
 <script>
-async function send(){
+async function send(){alert('v100 DANNAWA');
   const out=document.getElementById('result');
   const btn=document.getElementById('btn');
   btn.disabled=true;
