@@ -36,10 +36,7 @@ app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024
 
 # ============ CONFIG ============
 BRAND = os.getenv("AFRI_BRAND", "AFRI-CORE")
-SITE_URL = os.getenv("SITE_URL", "https://afri-core-api.onrender.com")
-    "AFRI_URL",
-    "https://afri-core-api--zakariykhalid.replit.app"
-).rstrip("/")
+SITE_URL = os.getenv("SITE_URL", os.getenv("AFRI_URL", "https://afri-core-api.onrender.com")).rstrip("/")
 
 # ============ AI KEYS ============
 GROQ_KEY = os.getenv("GROQ_API_KEY", "")
@@ -507,6 +504,46 @@ def init_db():
 init_db()
 
 
+
+# ===== DOKAR AFRI-CORE: BABU BUKATA MAI SIFILI =====
+PRICE_PER_CALL = 0.0008
+DATA_CALLS_LIMIT = 10
+
+def init_metering():
+    with db_conn() as conn:
+        conn.execute("""CREATE TABLE IF NOT EXISTS wallets (
+            api_key TEXT PRIMARY KEY,
+            balance_usd REAL DEFAULT 0,
+            data_calls INTEGER DEFAULT 0)""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS usage_ledger (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ts TEXT NOT NULL,
+            api_key TEXT,
+            kind TEXT,
+            amount_usd REAL,
+            endpoint TEXT)""")
+
+def charge_request(api_key, endpoint="/chat"):
+    """True idan an biya da kudi ko data, False idan sai ya biya."""
+    ts = datetime.utcnow().isoformat() + "Z"
+    with db_conn() as conn:
+        conn.execute("INSERT OR IGNORE INTO wallets (api_key) VALUES (?)", (api_key,))
+        row = conn.execute("SELECT balance_usd, data_calls FROM wallets WHERE api_key=?", (api_key,)).fetchone()
+        balance, data_calls = row[0] or 0, row[1] or 0
+        if balance >= PRICE_PER_CALL:
+            conn.execute("UPDATE wallets SET balance_usd=balance_usd-? WHERE api_key=?", (PRICE_PER_CALL, api_key))
+            kind = "cash"
+        elif data_calls < DATA_CALLS_LIMIT:
+            conn.execute("UPDATE wallets SET data_calls=data_calls+1 WHERE api_key=?", (api_key,))
+            kind = "data"
+        else:
+            return False, "payment_required"
+        conn.execute("INSERT INTO usage_ledger (ts,api_key,kind,amount_usd,endpoint) VALUES (?,?,?,?,?)",
+                     (ts, api_key, kind, PRICE_PER_CALL, endpoint))
+    return True, kind
+
+init_metering()
+
 # ============ HELPERS ============
 def log_event(level, message):
     """Rubuta log"""
@@ -872,6 +909,13 @@ def ai_route():
     q = request.args.get("q", "").strip()
     if not q:
         return jsonify({"ok": False, "error": "Provide ?q=your question"}), 400
+    identity = request.headers.get("X-API-Key") or request.args.get("key") or ip_hash(client_ip())
+    paid, kind = charge_request(identity, "/api/ai")
+    if not paid:
+        return jsonify({"ok": False, "error": "payment_required",
+                        "price_usd": PRICE_PER_CALL,
+                        "pay_at": "/api/pay",
+                        "message": "Ka gama kiran data. Biya domin ci gaba."}), 402
 
     hard_keywords = ["lafiya", "ciwo", "magani", "noma", "gona", "ilimi", "lissafi"]
     use_deep = any(kw in q.lower() for kw in hard_keywords)
@@ -886,7 +930,7 @@ def ai_route():
                 )
                 conn.execute(
                     "INSERT INTO data_bank (ts, text, language, source, value_usd) VALUES (?, ?, ?, ?, ?)",
-                    (datetime.utcnow().isoformat(), q[:500], "ha", "ai", 0.05),
+                    (datetime.utcnow().isoformat(), q[:500], "ha", "ai", PRICE_PER_CALL),
                 )
         except sqlite3.Error:
             pass
