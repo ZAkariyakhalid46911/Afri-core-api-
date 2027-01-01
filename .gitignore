@@ -8,3 +8,9 @@ main_backup.py
 *.bak
 data/
 *.sqlite3
+.env
+check.mjs
+worker_backup_live.js
+worker_current.txt
+worker_extracted.js
+*.bak2
