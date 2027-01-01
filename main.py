@@ -1257,6 +1257,8 @@ def admin_verify():
                 payment["api_key"], payment["email"], "basic",
                 0, 1000, datetime.utcnow().isoformat() + "Z", 1,
             ))
+        credit = 1000 * PRICE_PER_CALL
+        conn.execute("INSERT INTO wallets (api_key, balance_usd, data_calls) VALUES (?, ?, 0) ON CONFLICT(api_key) DO UPDATE SET balance_usd=balance_usd+excluded.balance_usd", (payment["api_key"], credit))
     except sqlite3.Error as e:
         log_event("ERROR", f"admin_verify: {e}")
         return "Kuskure a database", 500
