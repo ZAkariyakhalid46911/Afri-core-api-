@@ -1008,7 +1008,7 @@ button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;backg
 </select>
 <label>Reference / TXID</label>
 <input id="reference" placeholder="Lambar reference din biyan">
-<button id="btn" onclick="send()">Aika Shaida</button>
+<button id="btn" onclick="send()">Aika Shaida v99</button>
 <div id="result"></div>
 </div>
 <script>
