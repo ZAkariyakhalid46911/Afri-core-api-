@@ -971,53 +971,83 @@ def hausa_ai():
 
     return jsonify({"ok": False, "error": "AI temporarily unavailable"}), 503# ============ PAYMENT SYSTEM + x402 ============
 
+
 @app.route("/api/pay")
 @rate_limit(20, 200)
 def pay_info():
-    """Nuna wa mutum hanyoyin biyan kuɗi"""
-    return jsonify({
-        "ok": True,
-        "plan": "AFRI-CORE Basic",
-        "price": {
-            "NGN": PRICE_NGN,
-            "XOF": PRICE_XOF,
-            "USD": PRICE_USD,
-        },
-        "methods": [
-            {
-                "name": "OPay",
-                "type": "mobile_wallet",
-                "currency": "NGN",
-                "amount": PRICE_NGN,
-                "phone": OPAY_PHONE,
-                "name": OPAY_NAME,
-                "instructions": "Aika ₦15,000 zuwa OPay ɗin da ke sama. Sannan ka aika screenshot.",
-            },
-            {
-                "name": "UBA",
-                "type": "bank_transfer",
-                "currency": "NGN",
-                "amount": PRICE_NGN,
-                "account": UBA_ACCOUNT,
-                "name": UBA_NAME,
-                "instructions": "Aika ₦15,000 zuwa asusun UBA ɗin da ke sama. Sannan ka aika reference number.",
-            },
-            {
-                "name": "USDT TRC-20",
-                "type": "crypto",
-                "currency": "USD",
-                "amount": PRICE_USD,
-                "wallet": WALLET_ADDRESS,
-                "network": "TRC-20",
-                "instructions": "Aika $9 USDT (TRC-20) zuwa wallet ɗin da ke sama. Sannan ka aika TXID.",
-            },
-        ],
-        "submit_url": "/api/pay/submit",
-        "x402_url": "/api/via-x402",
-        "note": "Bayan ka biya, ka aika shaida. Sarki zai tabbatar, sannan zai ba ka API Key.",
-        "built_by": "Sarki, Niamey",
-    })
+    html = """<!DOCTYPE html>
+<html lang="ha"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AFRI-CORE - Biya</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#050b0a;color:#eafff5;margin:0;padding:18px}
+.card{max-width:500px;margin:auto;background:#0b1714;border:1px solid rgba(0,245,160,.25);padding:24px;border-radius:18px}
+.brand{font-size:11px;letter-spacing:3px;color:#00f5a0;font-weight:800}
+.price{font-size:28px;color:#e8c45b;font-weight:900;margin:10px 0}
+.method{background:#030b08;padding:12px;border-radius:12px;margin:10px 0;font-size:14px;line-height:1.6;word-break:break-all}
+.method b{color:#00f5a0}
+label{display:block;margin-top:14px;font-size:13px;color:#9db8ad}
+input,select{width:100%;padding:13px;margin-top:6px;border-radius:10px;border:1px solid #234;background:#030b08;color:#fff;box-sizing:border-box}
+button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;background:#00f5a0;color:#03120b;font-weight:900;font-size:15px}
+#result{margin-top:16px;white-space:pre-wrap;word-break:break-all;font-size:14px}
+</style></head><body><div class="card">
+<div class="brand">AFRI-CORE XT9</div>
+<h1>Biyan Kudi</h1>
+<div class="price">N__NGN__ / $__USD__</div>
+<div class="method"><b>OPay</b><br>__OPAY_PHONE__<br>__OPAY_NAME__</div>
+<div class="method"><b>UBA</b><br>__UBA_ACCOUNT__<br>__UBA_NAME__</div>
+<div class="method"><b>USDT TRC-20</b><br>__WALLET__</div>
+<p>Bayan ka biya, cika form din nan ka aika shaida.</p>
+<label>Email dinka</label>
+<input id="email" type="email" placeholder="misali@gmail.com">
+<label>Hanyar biya</label>
+<select id="method">
+<option value="opay">OPay</option>
+<option value="uba">UBA</option>
+<option value="usdt">USDT TRC-20</option>
+</select>
+<label>Reference / TXID</label>
+<input id="reference" placeholder="Lambar reference din biyan">
+<button id="btn" onclick="send()">Aika Shaida</button>
+<div id="result"></div>
+</div>
+<script>
+async function send(){
+  const out=document.getElementById('result');
+  const btn=document.getElementById('btn');
+  btn.disabled=true;
+  out.textContent='Ana aikawa...';
+  try{
+    const r=await fetch('/api/pay/submit',{method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        email:document.getElementById('email').value.trim(),
+        method:document.getElementById('method').value,
+        reference:document.getElementById('reference').value.trim()
+      })});
+    const d=await r.json();
+    if(d.ok){
+      out.textContent='An karbi shaidarka.
 
+API Key dinka:
+'+d.api_key_pending+'
+
+Ajiye shi sosai. Zai fara aiki bayan Sarki ya tabbatar da biyan, minti 5-30.';
+    }else{
+      out.textContent='Kuskure: '+(d.error||'Ba a sani ba');
+    }
+  }catch(e){ out.textContent='Kuskure: '+e; }
+  btn.disabled=false;
+}
+</script></body></html>"""
+    html = html.replace("__NGN__", format(PRICE_NGN, ","))
+    html = html.replace("__USD__", str(PRICE_USD))
+    html = html.replace("__OPAY_PHONE__", OPAY_PHONE)
+    html = html.replace("__OPAY_NAME__", OPAY_NAME)
+    html = html.replace("__UBA_ACCOUNT__", UBA_ACCOUNT)
+    html = html.replace("__UBA_NAME__", UBA_NAME)
+    html = html.replace("__WALLET__", WALLET_ADDRESS)
+    return html, 200, {"Content-Type": "text/html; charset=utf-8"}
 
 @app.route("/api/pay/submit", methods=["POST"])
 @rate_limit(10, 100)
