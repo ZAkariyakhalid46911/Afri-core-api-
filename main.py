@@ -51,7 +51,7 @@ DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
 # ============ PAYMENT ============
 WALLET_ADDRESS = os.getenv(
     "WALLET_ADDRESS",
-    "TZ5opBwr6oBWLkwmfMtSVS8ytM3cSVvwA"
+    "TZ5opBwkr6oBWLkwmfMtSVS8ytM3cSVvwA"
 )
 OPAY_PHONE = "07045645028"
 OPAY_NAME = "ZAKARIY KHALID"
