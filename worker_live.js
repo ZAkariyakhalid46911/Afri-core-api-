@@ -107,7 +107,7 @@ Watermark: ${WATERMARK}
         ok: true,
         message: "You are recognized as an AI agent by AFRI-CORE XT9",
         agent_id: request.headers.get("X-Agent-ID") || "anonymous",
-        a2a_payment: { protocol: "x402", wallet: "TZ5opBwr6oBWLkwmfMtSVS8ytM3cSVvwA", currency: "USDC", price_per_call: 0.01 },
+        a2a_payment: { protocol: "x402", wallet: "TZ5opBwkr6oBWLkwmfMtSVS8ytM3cSVvwA", currency: "USDC", price_per_call: 0.01 },
         built_by: "Sarki, Niamey"
       });
     }
@@ -115,7 +115,7 @@ Watermark: ${WATERMARK}
     if (url.pathname === "/.well-known/a2a-pay.json") {
       return json({
         protocol: "x402",
-        wallet: "TZ5opBwr6oBWLkwmfMtSVS8ytM3cSVvwA",
+        wallet: "TZ5opBwkr6oBWLkwmfMtSVS8ytM3cSVvwA",
         currency: "USDC",
         price_per_call: 0.01,
         payment_endpoint: "/api/via-x402"
@@ -208,5 +208,16 @@ Watermark: ${WATERMARK}
         return json({ ok: false, error: "Gateway temporarily unavailable", request_id: requestId }, 503);
       }
     }
+  },
+  // XT9_ECONOMY_CRON: yana kiran tick kowane minti
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil((async () => {
+      try {
+        await fetch(MODAL_BASE + "/api/economy/tick", {
+          method: "POST",
+          signal: AbortSignal.timeout(15000)
+        });
+      } catch (e) {}
+    })());
   }
 };
