@@ -1027,12 +1027,8 @@ async function send(){
       })});
     const d=await r.json();
     if(d.ok){
-      out.textContent='An karbi shaidarka.
-
-API Key dinka:
-'+d.api_key_pending+'
-
-Ajiye shi sosai. Zai fara aiki bayan Sarki ya tabbatar da biyan, minti 5-30.';
+      out.textContent='An karbi shaidarka.\\n\\nAPI Key dinka:
+'+d.api_key_pending+'\\n\\nAjiye shi sosai. Zai fara aiki bayan Sarki ya tabbatar da biyan, minti 5-30.';
     }else{
       out.textContent='Kuskure: '+(d.error||'Ba a sani ba');
     }
