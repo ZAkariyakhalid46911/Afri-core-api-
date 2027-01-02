@@ -435,9 +435,102 @@ def n2h(n):
     billions, remainder = divmod(n, 1_000_000_000)
     prefix = "biliyan" if billions == 1 else "biliyan " + n2h(billions)
     return prefix if not remainder else prefix + " da " + n2h(remainder)# ============ DATABASE ============
+# ===== DATABASE: Postgres (Neon) idan akwai DATABASE_URL, in ba haka ba SQLite =====
+import re as _re
+
+class _Row(tuple):
+    def __new__(cls, vals, keys):
+        return tuple.__new__(cls, vals)
+    def __init__(self, vals, keys):
+        self._keys = list(keys)
+    def __getitem__(self, k):
+        if isinstance(k, str):
+            return tuple.__getitem__(self, self._keys.index(k))
+        return tuple.__getitem__(self, k)
+    def keys(self):
+        return self._keys
+
+def _pg_sql(sql):
+    sql = _re.sub(r"INTEGER\s+PRIMARY\s+KEY\s+AUTOINCREMENT",
+                  "BIGSERIAL PRIMARY KEY", sql, flags=_re.I)
+    ignore = False
+    if _re.search(r"INSERT\s+OR\s+IGNORE", sql, flags=_re.I):
+        sql = _re.sub(r"INSERT\s+OR\s+IGNORE", "INSERT", sql, flags=_re.I)
+        ignore = True
+    out, in_q, i = [], False, 0
+    while i < len(sql):
+        ch = sql[i]
+        if ch == "'":
+            if in_q and i + 1 < len(sql) and sql[i+1] == "'":
+                out.append("''"); i += 2; continue
+            in_q = not in_q; out.append(ch)
+        elif not in_q and ch == "?":
+            out.append("%s")
+        elif not in_q and ch == "%":
+            out.append("%%")
+        else:
+            out.append(ch)
+        i += 1
+    sql = "".join(out)
+    if ignore and "ON CONFLICT" not in sql.upper():
+        sql = sql.rstrip().rstrip(";") + " ON CONFLICT DO NOTHING"
+    return sql
+
+class _Cursor:
+    def __init__(self, cur):
+        self._cur = cur
+    def execute(self, sql, params=()):
+        self._cur.execute(_pg_sql(sql), tuple(params or ()))
+        return self
+    def _wrap(self, row):
+        if row is None:
+            return None
+        keys = [d.name for d in (self._cur.description or [])]
+        return _Row(row, keys)
+    def fetchone(self):
+        return self._wrap(self._cur.fetchone())
+    def fetchall(self):
+        return [self._wrap(r) for r in self._cur.fetchall()]
+    def __iter__(self):
+        return iter(self.fetchall())
+    @property
+    def rowcount(self):
+        return self._cur.rowcount
+
+class _PgConn:
+    def __init__(self, conn):
+        self._conn = conn
+    def execute(self, sql, params=()):
+        return _Cursor(self._conn.cursor()).execute(sql, params)
+    def cursor(self):
+        return _Cursor(self._conn.cursor())
+    def commit(self):
+        self._conn.commit()
+    def rollback(self):
+        self._conn.rollback()
+    def close(self):
+        self._conn.close()
+    def __enter__(self):
+        return self
+    def __exit__(self, exc_type, exc, tb):
+        try:
+            if exc_type:
+                self._conn.rollback()
+            else:
+                self._conn.commit()
+        finally:
+            self._conn.close()
+        return False
+
 def db_conn():
-    """Buɗe database connection"""
-    conn = sqlite3.connect(DB_FILE, timeout=10)
+    url = os.getenv("DATABASE_URL", "").strip()
+    if url:
+        import psycopg
+        url = _re.sub(r"&channel_binding=[^&]*", "", url)
+        url = _re.sub(r"\?channel_binding=[^&]*&", "?", url)
+        url = _re.sub(r"\?channel_binding=[^&]*$", "", url)
+        return _PgConn(psycopg.connect(url, connect_timeout=10))
+    conn = sqlite3.connect(DB_FILE, timeout=30)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -1986,7 +2079,7 @@ def admin_visitors():
     if key != ADMIN_TOKEN:
         return jsonify({"ok": False, "error": "Unauthorized"}), 401
     try:
-        conn = sqlite3.connect(DB_FILE)
+        conn = db_conn()
         cur = conn.cursor()
         cur.execute("SELECT COUNT(*) FROM visitors")
         total = cur.fetchone()[0]
@@ -2123,3 +2216,59 @@ def voice_agent():
 def agent_page():
     with open("agent.html", encoding="utf-8") as f:
         return f.read()
+
+import base64, json, urllib.request
+
+X402_PAY_TO = "0xa3FCaE525b5587F666079e5578e4bFdaeddFe572"
+X402_FACILITATOR = "https://facilitator.payai.network"
+
+def x402_requirements():
+    return {
+        "x402Version": 2,
+        "error": "Payment required",
+        "resource": {"url": request.url, "description": "Hausa AI translation", "mimeType": "application/json"},
+        "accepts": [{
+            "scheme": "exact",
+            "network": "eip155:8453",
+            "amount": "10000",
+            "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+            "payTo": X402_PAY_TO,
+            "maxTimeoutSeconds": 60,
+            "extra": {"name": "USD Coin", "version": "2"}
+        }]
+    }
+
+def x402_post(path, body):
+    req = urllib.request.Request(
+        X402_FACILITATOR + path,
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+        method="POST"
+    )
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+@app.route("/api/x402/translate", methods=["GET", "POST"])
+def x402_translate():
+    pr = x402_requirements()
+    sig = request.headers.get("PAYMENT-SIGNATURE") or request.headers.get("X-PAYMENT")
+    if not sig:
+        resp = jsonify(pr)
+        resp.status_code = 402
+        resp.headers["PAYMENT-REQUIRED"] = base64.b64encode(json.dumps(pr).encode()).decode()
+        return resp
+    try:
+        payload = json.loads(base64.b64decode(sig))
+    except Exception:
+        return jsonify({"error": "bad payment signature"}), 402
+    body = {"x402Version": 2, "paymentPayload": payload, "paymentRequirements": pr["accepts"][0]}
+    v = x402_post("/verify", body)
+    if not v.get("isValid"):
+        return jsonify({"error": "invalid payment", "reason": v.get("invalidReason")}), 402
+    s = x402_post("/settle", body)
+    if not s.get("success"):
+        return jsonify({"error": "settlement failed", "reason": s.get("errorReason")}), 402
+    data = request.get_json(silent=True) or {}
+    resp = jsonify({"ok": True, "paid": True, "amount_usdc": "0.01", "text": data.get("text", ""), "tx": s.get("transaction")})
+    resp.headers["PAYMENT-RESPONSE"] = base64.b64encode(json.dumps(s).encode()).decode()
+    return resp
