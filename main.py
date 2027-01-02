@@ -1283,7 +1283,7 @@ def admin_verify():
         conn.execute("INSERT INTO wallets (api_key, balance_usd, data_calls) VALUES (?, ?, 0) ON CONFLICT(api_key) DO UPDATE SET balance_usd=balance_usd+excluded.balance_usd", (payment["api_key"], credit))
     except sqlite3.Error as e:
         log_event("ERROR", f"admin_verify: {e}")
-        return "Kuskure a database", 500
+        return f"Kuskure a database: {e}", 500
 
     return f"""
     <html><body style="background:#0a0a0a;color:#0f0;font-family:Arial;padding:40px;">
