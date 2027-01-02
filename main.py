@@ -1026,7 +1026,7 @@ x.setRequestHeader('Content-Type','application/json');
 x.onreadystatechange=function(){
 if(x.readyState==4){
 btn.disabled=false;
-out.textContent=x.responseText;
+try{var d=JSON.parse(x.responseText);if(d.ok){out.textContent=d.message+' API Key dinka (pending): '+d.api_key_pending+' '+d.note;}else{out.textContent='Kuskure: '+(d.error||x.responseText);}}catch(e){out.textContent=x.responseText;}
 }};
 x.onerror=function(){btn.disabled=false;out.textContent='Kuskure: network';};
 x.send(JSON.stringify({email:email,method:method,reference:reference}));
