@@ -1008,12 +1008,11 @@ button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;backg
 </select>
 <label>Reference / TXID</label>
 <input id="reference" placeholder="Lambar reference din biyan">
-<button id="btn" onclick="aikaShaida()">Aika Shaida v101</button>
+<button id="btn" onclick="aikaShaida()">Aika Shaida</button>
 <div id="result"></div>
 </div>
 <script>
 function aikaShaida(){
-alert('v101 DANNAWA');
 var out=document.getElementById('result');
 var btn=document.getElementById('btn');
 var email=document.getElementById('email').value;
