@@ -1008,32 +1008,29 @@ button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;backg
 </select>
 <label>Reference / TXID</label>
 <input id="reference" placeholder="Lambar reference din biyan">
-<button id="btn" onclick="send()">Aika Shaida v100</button>
+<button id="btn" onclick="aikaShaida()">Aika Shaida v101</button>
 <div id="result"></div>
 </div>
 <script>
-async function send(){alert('v100 DANNAWA');
-  const out=document.getElementById('result');
-  const btn=document.getElementById('btn');
-  btn.disabled=true;
-  out.textContent='Ana aikawa...';
-  try{
-    const r=await fetch('/api/pay/submit',{method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({
-        email:document.getElementById('email').value.trim(),
-        method:document.getElementById('method').value,
-        reference:document.getElementById('reference').value.trim()
-      })});
-    const d=await r.json();
-    if(d.ok){
-      out.textContent='An karbi shaidarka.\\n\\nAPI Key dinka:
-'+d.api_key_pending+'\\n\\nAjiye shi sosai. Zai fara aiki bayan Sarki ya tabbatar da biyan, minti 5-30.';
-    }else{
-      out.textContent='Kuskure: '+(d.error||'Ba a sani ba');
-    }
-  }catch(e){ out.textContent='Kuskure: '+e; }
-  btn.disabled=false;
+function aikaShaida(){
+alert('v101 DANNAWA');
+var out=document.getElementById('result');
+var btn=document.getElementById('btn');
+var email=document.getElementById('email').value;
+var method=document.getElementById('method').value;
+var reference=document.getElementById('reference').value;
+btn.disabled=true;
+out.textContent='Ana aikawa...';
+var x=new XMLHttpRequest();
+x.open('POST','/api/pay/submit',true);
+x.setRequestHeader('Content-Type','application/json');
+x.onreadystatechange=function(){
+if(x.readyState==4){
+btn.disabled=false;
+out.textContent=x.responseText;
+}};
+x.onerror=function(){btn.disabled=false;out.textContent='Kuskure: network';};
+x.send(JSON.stringify({email:email,method:method,reference:reference}));
 }
 </script></body></html>"""
     html = html.replace("__NGN__", format(PRICE_NGN, ","))
