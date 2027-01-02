@@ -2265,10 +2265,29 @@ def x402_translate():
     v = x402_post("/verify", body)
     if not v.get("isValid"):
         return jsonify({"error": "invalid payment", "reason": v.get("invalidReason")}), 402
+    data = request.get_json(silent=True) or {}
+    text = str(data.get("text", "")).strip()
+    to_lang = str(data.get("to", "ha")).strip().lower()
+    if not text or to_lang not in ("ha", "en", "fr"):
+        return jsonify({"error": "send JSON {text, to: ha|en|fr}"}), 400
+    lower = text.lower()
+    translation = None
+    source = None
+    if to_lang == "ha" and lower in EN_HA:
+        translation, source = EN_HA[lower], "AFRI-CORE-dictionary"
+    elif to_lang == "en" and lower in HA_EN:
+        translation, source = HA_EN[lower], "AFRI-CORE-dictionary"
+    else:
+        target = {"ha": "Hausa", "en": "English", "fr": "French"}[to_lang]
+        prompt = f"Fassara wannan rubutun zuwa {target} kawai, kada ka kara bayani: {text}"
+        ai_result, engine = ai_smart(prompt)
+        if ai_result:
+            translation, source = ai_result, f"AFRI-CORE-{engine}"
+    if not translation:
+        return jsonify({"error": "translation unavailable, not charged"}), 503
     s = x402_post("/settle", body)
     if not s.get("success"):
         return jsonify({"error": "settlement failed", "reason": s.get("errorReason")}), 402
-    data = request.get_json(silent=True) or {}
-    resp = jsonify({"ok": True, "paid": True, "amount_usdc": "0.01", "text": data.get("text", ""), "tx": s.get("transaction")})
+    resp = jsonify({"ok": True, "paid": True, "amount_usdc": "0.01", "text": text, "to": to_lang, "translation": translation, "source": source, "tx": s.get("transaction")})
     resp.headers["PAYMENT-RESPONSE"] = base64.b64encode(json.dumps(s).encode()).decode()
     return resp
